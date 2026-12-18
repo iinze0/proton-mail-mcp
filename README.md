@@ -2,7 +2,7 @@
 
 Unofficial MCP server for Proton Mail. Reads and sends mail through [Proton Mail Bridge](https://proton.me/mail/bridge) (local IMAP/SMTP). Not affiliated with Proton AG.
 
-Tools: `list_messages`, `search_messages`, `read_message`, `send_email`.
+Tools: `list_messages`, `search_messages`, `read_message`, `list_folders`, `mark_read`, `send_email`, `reply`.
 
 ## Install as a Claude Code plugin
 
