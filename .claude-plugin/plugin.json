@@ -1,0 +1,6 @@
+{
+  "name": "proton-mail",
+  "version": "0.1.0",
+  "description": "Unofficial Proton Mail MCP server via Proton Mail Bridge: list, search, read, send.",
+  "license": "MIT"
+}

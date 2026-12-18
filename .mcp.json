@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "proton-mail": {
+      "command": "uv",
+      "args": ["run", "${CLAUDE_PLUGIN_ROOT}/proton_mail_mcp.py"],
+      "env": { "PROTON_BRIDGE_USER": "${PROTON_BRIDGE_USER}" }
+    }
+  }
+}

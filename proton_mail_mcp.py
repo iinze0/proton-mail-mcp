@@ -12,6 +12,7 @@ import imaplib
 import os
 import smtplib
 import ssl
+import subprocess
 from email.header import decode_header, make_header
 from email.message import EmailMessage
 
@@ -26,8 +27,12 @@ SMTP_PORT = int(os.environ.get("PROTON_BRIDGE_SMTP_PORT", "1025"))
 
 def _creds():
     user, pw = os.environ.get("PROTON_BRIDGE_USER"), os.environ.get("PROTON_BRIDGE_PASS")
+    if user and not pw:  # macOS Keychain: security add-generic-password -a <user> -s proton-mail-mcp -w
+        r = subprocess.run(["security", "find-generic-password", "-a", user, "-s", "proton-mail-mcp", "-w"],
+                           capture_output=True, text=True)
+        pw = r.stdout.strip() if r.returncode == 0 else None
     if not user or not pw:
-        raise RuntimeError("Set PROTON_BRIDGE_USER and PROTON_BRIDGE_PASS (from Proton Mail Bridge).")
+        raise RuntimeError("Set PROTON_BRIDGE_USER and PROTON_BRIDGE_PASS (or store the password in Keychain).")
     return user, pw
 
 
